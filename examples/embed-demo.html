@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo elegir una herramienta de gestión de tareas · Página de ejemplo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9f9f9;color:#222;font:17px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.hero{background:#001f54;color:#fff;padding:56px 0 40px}
+.eyebrow{color:#ea711b;font:700 12px/1 Poppins,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+h1{font:700 40px/1.15 Poppins,system-ui,sans-serif;margin:14px 0}
+h1 em{color:#ea711b;font-style:normal}
+.lead{color:#cfd8ea;max-width:640px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font:600 13px/1 Poppins,system-ui,sans-serif;text-decoration:none}
+section{padding:36px 0}
+h2{font:700 26px/1.25 Poppins,system-ui,sans-serif;color:#001f54;margin:0 0 6px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:50%;background:#ea711b;color:#fff;font:700 16px/1 Poppins,system-ui,sans-serif;vertical-align:middle}
+.sub{color:#555;margin:0 0 16px}
+.note{background:#e7ecf4;border-left:5px solid #0047ab;border-radius:0 10px 10px 0;padding:14px 18px}
+.note .t{display:block;color:#0047ab;font:700 11px/1 Poppins,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.note ul{margin:0;padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08);border-top:8px solid #5a9bd5}
+.card.o{border-top-color:#ea711b}
+.card .t{display:block;font:700 16px/1.3 Poppins,system-ui,sans-serif;color:#001f54;margin-bottom:6px}
+.card p{margin:0}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dbe5}
+th{background:#eef2fa;color:#001f54;font:700 12px/1.3 Poppins,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:12px}
+td{padding:12px;border-top:1px solid #e3e7ef}
+td:first-child{font-weight:700;color:#001f54}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+.steps li{counter-increment:s;background:#fff;border:1px solid #e3e7ef;border-radius:10px;padding:12px 14px 12px 52px;margin-bottom:10px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:#ea711b;color:#fff;display:grid;place-items:center;font:700 13px/1 Poppins,system-ui,sans-serif}
+.tag{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:999px;background:#fdeee3;color:#b8530f;font:700 11px/1.2 Poppins,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+footer{background:#001f54;color:#cfd8ea;padding:28px 0;font-size:14px}
+footer .by{font:700 15px/1.3 Poppins,system-ui,sans-serif;color:#fff;margin-bottom:6px}
+@media (max-width:640px){h1{font-size:30px}.hero{padding:40px 0 28px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Página de ejemplo · adaptive-reading</div>
+  <h1>Cómo elegir una herramienta de <em>gestión de tareas</em></h1>
+  <p class="lead">Una guía breve e inventada para un equipo pequeño. Sirve para probar la skill: tiene secciones, tablas, pasos, cifras, fechas y jerga.</p>
+  <nav class="chips" aria-label="Secciones">
+    <a href="#esencial">Lo esencial</a><a href="#criterios">Criterios</a><a href="#comparar">Comparar</a><a href="#probar">Probar</a><a href="#errores">Errores comunes</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="esencial" data-ar-section>
+  <h2>Lo esencial en un minuto</h2>
+  <p data-ar-level="summary" data-ar-generated>Tres ideas: elige la herramienta más simple, pruébala antes de pagar y cuenta el coste completo.</p>
+  <ol data-ar-level="steps" data-ar-generated><li>Elige la más simple que cubra tu caso.</li><li>Prueba antes de pagar.</li><li>Suma el coste completo.</li></ol>
+  <div data-ar-level="full">
+  <p class="sub">Tres ideas para no perder semanas comparando herramientas.</p>
+  <div class="note"><b class="t">Para recordar</b>
+    <ul>
+      <li><b>Elige la más simple que cubra tu caso.</b> Un equipo de <span data-ar-num data-ar-context="de tres a diez personas">3 a 10 personas</span> rara vez necesita una herramienta con cientos de funciones.</li>
+      <li><b>Prueba antes de pagar.</b> Una prueba de <span data-ar-num data-ar-context="catorce días">14 días</span> con tareas reales <span data-ar-figurative data-literal="te da más información útil">enseña más</span> que cualquier tabla comparativa.</li>
+      <li><b>Cuenta el coste completo.</b> Una licencia de <span data-ar-num data-ar-context="ocho euros">8 euros</span> por persona al mes parece poco, pero con <span data-ar-num data-ar-context="diez personas">10 personas</span> suma <span data-ar-num data-ar-context="novecientos sesenta euros">960 euros</span> al año.</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<section id="criterios" data-ar-section>
+  <h2><span class="num">1</span>Criterios que importan</h2>
+  <p data-ar-level="summary" data-ar-generated>Antes de mirar herramientas, ordena tres criterios: facilidad de uso, integraciones y precio con permanencia.</p>
+  <div data-ar-level="full">
+  <p class="sub">Define pocos criterios y ordénalos antes de mirar herramientas.</p>
+  <div class="grid">
+    <div class="card"><b class="t">Facilidad de uso</b><p>Si cuesta más de <span data-ar-num data-ar-context="veinte minutos">20 minutos</span> entender lo básico, el equipo dejará de usarla. Un tablero <span data-ar-term data-def="tablero con columnas que muestran el estado de cada tarea">kanban</span>, con columnas de pendiente, en curso y hecho, suele ser lo más intuitivo.</p></div>
+    <div class="card o"><b class="t"><span data-ar-term data-def="conexión automática con otras aplicaciones">Integraciones</span></b><p>Comprueba que se conecta con el correo, el calendario y los archivos que ya usáis. Si ofrece una <span data-ar-term data-def="forma de que otros programas se conecten con este">API</span>, se podrán automatizar tareas más adelante.</p></div>
+    <div class="card"><b class="t">Precio y permanencia</b><p>Pregunta por el precio tras la promoción y por si se puede cancelar sin penalización. Un contrato de <span data-ar-fmt data-ar-context="doce mil euros">12 000 euros</span> al año es mucho compromiso para una herramienta que aún no conoces.</p></div>
+  </div>
+  </div>
+</section>
+
+<section id="comparar" data-ar-section>
+  <h2><span class="num">2</span>Comparar sin perderse</h2>
+  <p data-ar-level="summary" data-ar-generated>Una tabla con tres opciones finalistas basta para comparar precio, prueba gratuita e integraciones.</p>
+  <div data-ar-level="full">
+  <p class="sub">Una tabla con las tres opciones finalistas basta. Las cifras son inventadas.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Opción</th><th>Precio por persona al mes</th><th>Prueba gratuita</th><th>Integraciones</th></tr></thead>
+    <tbody>
+      <tr><td>Herramienta A</td><td><span data-ar-num data-ar-context="cinco euros">5 euros</span></td><td>14 días</td><td>Correo y calendario</td></tr>
+      <tr><td>Herramienta B</td><td>8 euros</td><td>30 días</td><td>Correo, calendario y archivos</td></tr>
+      <tr><td>Herramienta C</td><td><span data-ar-num data-ar-context="doce euros">12 euros</span></td><td>7 días</td><td>Todas, con API abierta</td></tr>
+    </tbody>
+  </table></div>
+  <p>En una encuesta inventada, el <span data-ar-pct data-pct="25" data-ar-context="una de cada cuatro">25 %</span> de los equipos abandona la herramienta en el primer mes.</p>
+  </div>
+</section>
+
+<section id="probar" data-ar-section>
+  <h2><span class="num">3</span>Probar durante dos semanas</h2>
+  <p data-ar-level="summary" data-ar-generated>Prueba la herramienta con un proyecto real y decide al final de las dos semanas.</p>
+  <ol data-ar-level="steps" data-ar-generated><li>Elige un proyecto real y pequeño.</li><li>Actualiza las tareas cada día con el equipo.</li><li>Anota qué molesta y qué ayuda.</li><li>Decide el último día de la prueba.</li></ol>
+  <div data-ar-level="full">
+  <p>La prueba de este ejemplo empieza el <span data-ar-fmt data-ar-context="6 de enero de 2026">06/01/2026</span>.</p>
+  <ol class="steps">
+    <li><b>Elige un proyecto real</b> pequeño y pásalo entero a la herramienta.</li>
+    <li><b>Dedica <span data-ar-num data-ar-context="veinte minutos">20 minutos</span> al día</b> a actualizar las tareas con el equipo.</li>
+    <li><b>Anota qué molesta</b> y qué ayuda, sin juzgar, durante toda la prueba.</li>
+    <li><b>Decide el <span data-ar-num data-ar-context="día catorce">día 14</span>:</b> si el equipo la usa sin que se lo pidas, sigue adelante.</li>
+  </ol>
+  </div>
+</section>
+
+<section id="errores" data-ar-section>
+  <h2><span class="num">4</span>Errores comunes</h2>
+  <p data-ar-level="summary" data-ar-generated>Dos errores habituales: migrarlo todo de golpe y elegir por las funciones.</p>
+  <div data-ar-level="full">
+  <div class="grid">
+    <div class="card o"><span class="tag">Evitar</span><b class="t">Migrarlo todo de golpe</b><p>Mueve primero un proyecto. Cambiar todo a la vez <span data-ar-figurative data-literal="normalmente hace que el equipo deje de usar la herramienta">suele acabar en abandono</span>.</p></div>
+    <div class="card o"><span class="tag">Evitar</span><b class="t">Elegir por las funciones</b><p>Una función que nadie usa no justifica pagar más. Elige por lo que el equipo hará cada día.</p></div>
+  </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="by">Página de ejemplo de la skill adaptive-reading</div>
+  <p>Contenido inventado con fines de prueba. Las cifras y las fechas no proceden de ninguna fuente.</p>
+</div></footer>
+<script src="../dist/adaptive-reading.js" data-lang="es" defer></script>
+</body>
+</html>
