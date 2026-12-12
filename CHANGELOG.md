@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `extension/`: browser extension 0.1.0 (Firefox 140+, MV3). Toolbar button or `Alt+Shift+L` opens the panel on the current tab; permissions `activeTab`, `scripting`, `storage`; settings kept in `storage.local` across sites; works on pages whose CSP blocks external scripts. Chromium build tested in code (not yet submitted to any store). `scripts/build.py` also writes `release/adaptive-reading-firefox-<v>.zip` and `-chromium-<v>.zip`.
 - Fix: «Tamaño del texto» now also works on pages whose text is sized in px (the common case): if the root font-size has no effect, the page content is scaled with CSS `zoom` (never the panel). Needs a browser with CSS `zoom` (Chrome, Edge, Safari, Firefox 126+).
 - A click outside the panel now closes it (clicks on the panel, its button and the reading bars do not).
 - Demo: rebuilt on the Mikon Insights design system: official logo files (dark variant on the hero), design tokens, Poppins/Inter self-hosted, slogan leading the footer, brand CTA block, favicon. No requests to third parties.

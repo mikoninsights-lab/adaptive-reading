@@ -20,6 +20,7 @@
 
 | Soy… | Quiero… | Ve a |
 |---|---|---|
+| 🦊 **Uso Firefox** (probar la extensión) | Un botón en la barra que abre el panel en cualquier web | [extension/](extension/README.md) |
 | 🧪 **Solo quiero probarlo** | Ver el panel funcionando, o llevarlo a cualquier web con un marcador | [Demo](https://mikoninsights-lab.github.io/adaptive-reading/) |
 | 👀 **Lector/a** | Leer mejor una página que ya tiene el botón de ajustes | [Parte 1](#1-si-lees-una-página-que-ya-lo-incluye) |
 | 🌐 **Dueño/a de una web** (o la hago) | Añadir el botón a mi página | [Parte 2](#2-si-tienes-una-página-web-y-quieres-añadirlo) |
