@@ -17,6 +17,8 @@ css_loader = (
 (root / "dist").mkdir(exist_ok=True)
 out = root / "dist" / "adaptive-reading.js"
 out.write_text(css_loader + js, encoding="utf-8")
+(root / "docs").mkdir(exist_ok=True)
+(root / "docs" / "adaptive-reading.js").write_text(css_loader + js, encoding="utf-8")  # served by GitHub Pages
 print(f"dist/adaptive-reading.js  v{version}  {out.stat().st_size/1024:.1f} KB")
 
 def zip_dir(src, dst, top):
