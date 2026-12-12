@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- `docs/`: demo page for GitHub Pages (generic invented content) with a bookmarklet that loads the panel on any page and shows a notice when the site's CSP blocks external scripts.
+- `scripts/build.py` also copies the build to `docs/adaptive-reading.js`.
+
 ## 0.5.0
 - Monorepo layout: `skills/adaptive-reading/` (canonical skill), `dist/adaptive-reading.js` (embeddable), `scripts/build.py`.
 - Embeddable script with options via `data-` attributes (`data-lang`, `data-credit`) or `window.ADAPTIVE_READING_CONFIG`; optional storage hook; `window.AdaptiveReading` API; double-load guard.
