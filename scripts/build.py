@@ -31,3 +31,32 @@ def zip_dir(src, dst, top):
 rel = root / "release"; rel.mkdir(exist_ok=True)
 # Claude.ai / ChatGPT upload: the zip must have the skill folder as its top level.
 zip_dir(skill, rel / "adaptive-reading-skill.zip", "adaptive-reading")
+
+# ---- Browser extension (extension/): same panel files, packaged for Firefox and Chromium ----
+ext = root / "extension"
+if ext.exists():
+    (ext / "panel.js").write_text(js, encoding="utf-8")
+    (ext / "panel.css").write_text(css, encoding="utf-8")
+    manifest = json.loads((ext / "manifest.json").read_text(encoding="utf-8"))
+    ext_files = ["background.js", "panel.js", "panel.css", "LICENSE", "PRIVACY.md"] + [f"icons/{p.name}" for p in sorted((ext / "icons").glob("*.png"))]
+    (ext / "LICENSE").write_text((root / "LICENSE").read_text(encoding="utf-8"), encoding="utf-8")
+
+    def pack(man, name, folder=None):
+        dst = rel / name
+        with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("manifest.json", json.dumps(man, ensure_ascii=False, indent=2))
+            for f in ext_files:
+                if (ext / f).exists():
+                    z.write(ext / f, f)
+        print(dst.name, f"{dst.stat().st_size/1024:.0f} KB")
+        if folder:  # unpacked copy for tests and "Load unpacked"
+            import shutil
+            shutil.rmtree(rel / folder, ignore_errors=True)
+            with zipfile.ZipFile(dst) as z:
+                z.extractall(rel / folder)
+
+    pack(manifest, f"adaptive-reading-firefox-{manifest['version']}.zip")
+    chromium = json.loads(json.dumps(manifest))
+    chromium["background"] = {"service_worker": "background.js"}
+    chromium.pop("browser_specific_settings", None)
+    pack(chromium, f"adaptive-reading-chromium-{manifest['version']}.zip", folder="chromium")

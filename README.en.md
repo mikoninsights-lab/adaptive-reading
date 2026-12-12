@@ -20,6 +20,7 @@
 
 | I am… | I want to… | Go to |
 |---|---|---|
+| 🦊 **I use Firefox** (try the extension) | A toolbar button that opens the panel on any site | [extension/](extension/README.md) |
 | 🧪 **I just want to try it** | See the panel working, or carry it to any site with a bookmark | [Demo](https://mikoninsights-lab.github.io/adaptive-reading/) (Spanish) |
 | 👀 **A reader** | Read a page that already has the settings button more comfortably | [Part 1](#1-if-you-are-reading-a-page-that-already-includes-it) |
 | 🌐 **A website owner** (or builder) | Add the button to my page | [Part 2](#2-if-you-have-a-website-and-want-to-add-it) |
