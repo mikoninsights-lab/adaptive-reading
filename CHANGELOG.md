@@ -3,7 +3,7 @@
 ## Unreleased
 - Fix: «Tamaño del texto» now also works on pages whose text is sized in px (the common case): if the root font-size has no effect, the page content is scaled with CSS `zoom` (never the panel). Needs a browser with CSS `zoom` (Chrome, Edge, Safari, Firefox 126+).
 - A click outside the panel now closes it (clicks on the panel, its button and the reading bars do not).
-- Demo: Mikon Insights branding (palette, self-hosted Poppins and Inter, header, slogan). No requests to third parties.
+- Demo: rebuilt on the Mikon Insights design system: official logo files (dark variant on the hero), design tokens, Poppins/Inter self-hosted, slogan leading the footer, brand CTA block, favicon. No requests to third parties.
 - `docs/`: demo page for GitHub Pages (generic invented content) with a bookmarklet that loads the panel on any page and shows a notice when the site's CSP blocks external scripts.
 - `scripts/build.py` also copies the build to `docs/adaptive-reading.js`.
 
