@@ -8,9 +8,9 @@ html[data-ar-density="summary"] [data-ar-section]:not([data-ar-open]) [data-ar-l
 .ar-showfull{display:none;margin:.2rem 0 1rem;padding:.45rem .8rem;border:2px solid #0047ab;border-radius:8px;background:#fff;color:#0047ab;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}
 html[data-ar-density="summary"] .ar-showfull,html[data-ar-density="steps"] .ar-showfull{display:inline-block}
 /* ---------- Layer 1: visual and sensory ---------- */
-html[data-ar-size="sm"]{font-size:88%}
-html[data-ar-size="lg"]{font-size:115%}
-html[data-ar-size="xl"]{font-size:130%}
+html[data-ar-size="sm"]:not([data-ar-zoom]){font-size:88%}
+html[data-ar-size="lg"]:not([data-ar-zoom]){font-size:115%}
+html[data-ar-size="xl"]:not([data-ar-zoom]){font-size:130%}
 html[data-ar-spacing="moderate"]{--ar-ls:.05em;--ar-ws:.16em;--ar-lh:1.5}
 html[data-ar-spacing="wide"]{--ar-ls:.12em;--ar-ws:.36em;--ar-lh:1.6}
 html[data-ar-spacing] body{line-height:var(--ar-lh)!important;letter-spacing:var(--ar-ls)!important;word-spacing:var(--ar-ws)!important;font-variant-ligatures:none!important}

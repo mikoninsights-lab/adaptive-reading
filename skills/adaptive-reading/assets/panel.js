@@ -243,6 +243,39 @@
     });
   }
 
+  // ---------- text size ----------
+  // Root font-size (%) scales pages written in rem/em. Pages written in px ignore it, so we measure and,
+  // if the text did not grow, scale the page content with CSS zoom instead (never our own UI).
+  var SIZE_F = { sm: 0.88, lg: 1.15, xl: 1.3 };
+  var ZOOM_SKIP = ".ar-ui,.ar-toc,.ar-nav,.ar-tts,.ar-ruler,script,style,link,meta,template";
+  function sizeProbe() {
+    var list = document.body.querySelectorAll("p,li,td,dd,h2,h3,span,div"), i, el;
+    for (i = 0; i < list.length; i++) {
+      el = list[i];
+      if (el.closest(".ar-ui,.ar-toc,.ar-nav,.ar-tts,.ar-ruler") || !(el.textContent || "").trim() || !el.offsetParent) continue;
+      if ([].some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })) return el;
+    }
+    return null;
+  }
+  function clearZoom() {
+    root.removeAttribute("data-ar-zoom");
+    [].forEach.call(document.querySelectorAll("[data-ar-zoomed]"), function (n) { n.style.removeProperty("zoom"); n.removeAttribute("data-ar-zoomed"); });
+  }
+  function applySize() {
+    clearZoom();
+    var f = SIZE_F[prefs.size]; if (!f) return;
+    var probe = sizeProbe(); if (!probe) return;
+    var cur = root.getAttribute("data-ar-size");
+    root.removeAttribute("data-ar-size"); var base = parseFloat(getComputedStyle(probe).fontSize);
+    root.setAttribute("data-ar-size", cur); var now = parseFloat(getComputedStyle(probe).fontSize);
+    if (!base || Math.abs(now / base - f) < Math.abs(now / base - 1)) return; // the root rule worked
+    root.setAttribute("data-ar-zoom", "1");
+    [].forEach.call(document.body.children, function (n) {
+      if (n.matches(ZOOM_SKIP)) return;
+      n.style.setProperty("zoom", String(f)); n.setAttribute("data-ar-zoomed", "");
+    });
+  }
+
   // ---------- apply ----------
   function apply() {
     Object.keys(DEFAULTS).forEach(function (k) {
@@ -252,7 +285,7 @@
     if (prefs.focus === "single") showSection(current, true); else { sections.forEach(function (s) { setHidden(s, false); s.classList.remove("ar-current"); }); }
     if (prefs.focus !== "single") current = pickCurrent();
     if (prefs.focus === "dim" || prefs.toc === "on") markCurrent();
-    updateNav(); applyGlosses(); markKeep();
+    applySize(); updateNav(); applyGlosses(); markKeep();
     if (prefs.tts !== "on") ttsStop();
     var rate = document.getElementById("ar-ttsrate-note"); if (rate) rate.hidden = SPEECH;
   }
@@ -444,6 +477,12 @@
     document.addEventListener("keydown", function (e) {
       var panel = document.getElementById("ar-panel"), fab = document.querySelector(".ar-fab");
       if (e.key === "Escape" && panel && !panel.hidden) { panel.hidden = true; if (fab) { fab.setAttribute("aria-expanded", "false"); fab.focus(); } }
+    });
+    // A click outside the panel closes it (clicks on our own controls do not; a scroll or text selection is not a click).
+    document.addEventListener("click", function (e) {
+      var panel = document.getElementById("ar-panel"), fab = document.querySelector(".ar-fab");
+      if (!panel || panel.hidden || !e.target || !e.target.closest || e.target.closest(".ar-ui,.ar-toc,.ar-nav,.ar-tts") || !document.contains(e.target)) return;
+      panel.hidden = true; if (fab) fab.setAttribute("aria-expanded", "false");
     });
   }
 

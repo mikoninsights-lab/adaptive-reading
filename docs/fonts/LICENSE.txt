@@ -1,0 +1,2 @@
+Poppins (Indian Type Foundry) and Inter (Rasmus Andersson) are licensed under the SIL Open Font License 1.1.
+Files from the @fontsource packages (https://fontsource.org). Self-hosted so that visiting the demo sends no request to third parties.
