@@ -5,6 +5,7 @@
 - Embeddable script with options via `data-` attributes (`data-lang`, `data-credit`) or `window.ADAPTIVE_READING_CONFIG`; optional storage hook; `window.AdaptiveReading` API; double-load guard.
 - Pages without `data-ar-section`: settings that need sections (focus, amount of text, contents bar) are hidden and not applied by profiles.
 - Discreet credit line (opt-out: `data-credit="off"` or `data-ar-credit="off"`).
+- READMEs rewritten for end users: Spanish first (`README.md`), English in `README.en.md`.
 - Install guides for Claude, ChatGPT/Codex and Gemini (reviewed 11 Dec 2026): Gems and custom GPTs replaced by Gemini skills and Plugin Creator/Projects; Codex path `~/.agents/skills`; full vs fallback mode; smoke test; LICENSE.txt inside the skill.
 
 ## 0.4.0
